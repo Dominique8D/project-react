@@ -1,5 +1,5 @@
 .dialog {
-  inline-size: min(100%, 64rem);
+  inline-size: min(100%, var(--width-dialog));
   block-size: 100%;
   max-inline-size: none;
   max-block-size: none;
@@ -10,7 +10,11 @@
 }
 
 .dialog::backdrop {
-  background: color-mix(in srgb, CanvasText 58%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--color-canvas-text) var(--dialog-backdrop-opacity),
+    var(--color-transparent)
+  );
 }
 
 .dialogHeader {
@@ -19,23 +23,23 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem max(1rem, calc((100% - 54rem) / 2));
-  border-block-end: 0.08rem solid var(--border);
+  gap: var(--space-8);
+  padding: var(--space-8) max(var(--space-8), calc((100% - var(--width-dialog-header)) / 2));
+  border-block-end: var(--border-width) solid var(--border);
   background: var(--surface-raised);
 }
 
 .dialogHeading h2 {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: var(--font-size-title);
   overflow-wrap: anywhere;
 }
 
 .dialogHeading time {
   display: block;
-  margin-block-start: 0.25rem;
+  margin-block-start: var(--space-3);
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--font-size-small);
 }
 
 .closeButton {
@@ -43,7 +47,7 @@
 }
 
 .content {
-  max-inline-size: 56rem;
+  max-inline-size: var(--width-dialog-content);
   margin-inline: auto;
-  padding: 2rem 1rem 5rem;
+  padding: var(--space-11) var(--space-8) var(--space-15);
 }

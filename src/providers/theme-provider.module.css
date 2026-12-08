@@ -2,6 +2,95 @@
   box-sizing: border-box;
 }
 
+:global(:root) {
+  --color-canvas: Canvas;
+  --color-canvas-text: CanvasText;
+  --color-transparent: transparent;
+  --space-1: 0.15rem;
+  --space-2: 0.2rem;
+  --space-3: 0.25rem;
+  --space-4: 0.35rem;
+  --space-5: 0.5rem;
+  --space-6: 0.65rem;
+  --space-7: 0.75rem;
+  --space-8: 1rem;
+  --space-9: 1.25rem;
+  --space-10: 1.5rem;
+  --space-11: 2rem;
+  --space-12: 2.5rem;
+  --space-13: 3rem;
+  --space-14: 3.5rem;
+  --space-15: 5rem;
+  --space-16: 6rem;
+  --space-17: 8rem;
+  --space-text-1: 0.08em;
+  --space-text-2: 0.2em;
+  --space-text-3: 0.3em;
+  --space-text-4: 0.5em;
+  --space-text-5: 1em;
+  --space-text-6: 2em;
+  --border-width: 0.08rem;
+  --border-width-fine: 0.05rem;
+  --border-width-focus: 0.18rem;
+  --border-width-accent: 0.25rem;
+  --radius-small: 0.2rem;
+  --radius-control: 0.25rem;
+  --radius-code: 0.3rem;
+  --radius-tool-control: 0.35rem;
+  --radius-code-block: 0.4rem;
+  --radius-card: 0.5rem;
+  --radius-circle: 50%;
+  --width-body-min: 20rem;
+  --width-content: 72rem;
+  --width-dialog: 64rem;
+  --width-dialog-header: 54rem;
+  --width-dialog-content: 56rem;
+  --width-home: 46rem;
+  --width-not-found: 42rem;
+  --width-site-tools: 52rem;
+  --width-tool-control-min: 16rem;
+  --width-project-card-min: 19rem;
+  --width-color-input-max: 4.5rem;
+  --width-reading: 70ch;
+  --width-hero-copy: 15ch;
+  --width-lead-copy: 56ch;
+  --width-description: 52ch;
+  --width-color-output: 3ch;
+  --size-header: 4.5rem;
+  --size-layout-header: 5rem;
+  --size-control: 2.75rem;
+  --size-color-input: 2.25rem;
+  --size-icon: 1.25rem;
+  --spacing-home-top: clamp(1rem, 5vh, 3.5rem);
+  --spacing-page-block: clamp(2.5rem, 8vh, 6rem);
+  --spacing-not-found-top: clamp(2rem, 8vh, 5rem);
+  --layer-menu: 20;
+  --dialog-backdrop-opacity: 58%;
+  --font-size-small: 0.875rem;
+  --font-size-reading: 1.0625rem;
+  --font-size-large: 1.125rem;
+  --font-size-title: 1.25rem;
+  --font-size-home-title: clamp(2rem, 5vh, 4.5rem);
+  --font-size-tools-title: clamp(2rem, 5vh, 4rem);
+  --font-size-not-found-code: clamp(4rem, 12vw, 8rem);
+  --font-size-not-found-title: clamp(2rem, 5vw, 3.5rem);
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-code: 0.9;
+  --line-height-home-title: 1.12;
+  --line-height-heading: 1.15;
+  --line-height-markdown-heading: 1.25;
+  --line-height-description: 1.6;
+  --line-height-lead: 1.7;
+  --line-height-not-found-description: 1.75;
+  --line-height-reading: 1.8;
+  --icon-stroke-width: 1.75;
+  --motion-fast: 160ms;
+  --motion-normal: 180ms;
+  --motion-reduced: 0.01ms;
+}
+
 :global(html) {
   min-block-size: 100%;
   color-scheme: light dark;
@@ -10,11 +99,11 @@
 }
 
 :global(body) {
-  min-inline-size: 20rem;
+  min-inline-size: var(--width-body-min);
   min-block-size: 100vh;
   margin: 0;
-  background: Canvas;
-  color: CanvasText;
+  background: var(--color-canvas);
+  color: var(--color-canvas-text);
 }
 
 :global(button),
@@ -43,7 +132,7 @@
   min-block-size: 100vh;
   background: var(--surface);
   color: var(--text);
-  transition: background-color 180ms ease, color 180ms ease;
+  transition: background-color var(--motion-normal) ease, color var(--motion-normal) ease;
 }
 
 .app[data-theme='light'] {
@@ -83,8 +172,8 @@
 }
 
 :global(:focus-visible) {
-  outline: 0.18rem solid var(--accent);
-  outline-offset: 0.18rem;
+  outline: var(--border-width-focus) solid var(--accent);
+  outline-offset: var(--border-width-focus);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -92,8 +181,8 @@
   :global(*::before),
   :global(*::after) {
     scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
+    animation-duration: var(--motion-reduced) !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: var(--motion-reduced) !important;
   }
 }

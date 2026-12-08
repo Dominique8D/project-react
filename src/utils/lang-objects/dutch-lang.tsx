@@ -17,7 +17,7 @@ export const DutchLang = {
     themeDark: 'Donker',
     themeCustom: 'Custom',
     siteToolsTitle: 'Site tools',
-    customThemeTitle: 'Aangepast kleurthema',
+    customThemeTitle: 'Maak een kleurthema',
     customThemeDescription: 'Pas de kleuren per onderdeel aan met een kleurenkiezer. De instellingen zijn tijdelijk en worden niet opgeslagen.',
     themeBackground: 'Achtergrond',
     themeSurfaceRaised: 'Verhoogde achtergrond',

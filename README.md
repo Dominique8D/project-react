@@ -1,6 +1,6 @@
 # Project React
 
-A bilingual React app with a portfolio homepage, blog, and about page. It uses Vite, React Router with hash-based routes, react-i18next, and CSS Modules.
+A bilingual React app with a portfolio homepage, blog, and site-tools page. It uses Vite, React Router with hash-based routes, react-i18next, CSS Modules, and shared components.
 
 ## Development
 
@@ -9,7 +9,7 @@ npm install
 npm start
 ```
 
-Vite runs at `http://localhost:3000/project-react/`.
+Vite runs at `http://localhost:3000/project-react/#/`.
 
 ## OpenCode in GitHub Codespaces
 
@@ -32,13 +32,14 @@ workflows from
 ```sh
 npm test -- --run
 npm run build
+npm run test:doc-links
 ```
 
 ## Styling
 
 - Component styles live in CSS Modules beside their components.
-- Use `rem`, relative units, and responsive CSS; do not add `px` values.
-- Use CSS variables for component colors. Central blue and green light/dark tokens are in `src/providers/theme-provider.module.css`.
+- Use the shared tokens in `src/providers/theme-provider.module.css` for colors, spacing, dimensions, typography, borders, radii, and motion; avoid fixed design values in component CSS Modules.
+- Use relative and responsive CSS for fluid layouts. Media-query breakpoints may use literal `rem` values because CSS custom properties are not supported there.
 - Maintain readable contrast in both color modes and respect `prefers-reduced-motion`.
 - Prefer semantic HTML and small shared components from `src/components/common/`.
 - Custom SVG icons live in `src/icons/` and are imported individually.

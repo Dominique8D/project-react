@@ -1,5 +1,5 @@
 ---
-name: Project workflows
+name: project-workflows
 description: Use when changing this project's UI, translations, tests, or bilingual blog posts.
 ---
 
@@ -7,29 +7,31 @@ description: Use when changing this project's UI, translations, tests, or biling
 
 1. Reuse existing components from `src/components/common/`.
 2. Place component styles in a neighboring CSS Module.
-3. Use the central color tokens; keep dimensions relative and responsive.
+3. Use the shared design tokens in `src/providers/theme-provider.module.css` for colors, spacing, dimensions, typography, borders, radii, and motion. Keep layouts relative and responsive. Do not hardcode fixed design values in CSS Modules; percent, viewport, and fractional units are appropriate for fluid layouts. Media-query breakpoints may use literal `rem` values because CSS custom properties are not supported there.
 4. Check light and dark themes, narrow viewports, keyboard access, and visible focus.
 
 ## Adding or changing translations
 
-1. Update matching keys in `src/utils/lang-objects/dutch-lang.tsx` and `english-lang.tsx`.
+1. Update matching keys in `src/utils/lang-objects/dutch-lang.tsx` and `src/utils/lang-objects/english-lang.tsx`.
 2. Use the `useLangTranslation` hook instead of hardcoded visible copy.
-3. Check the language selector, URL query parameter, and `document.documentElement.lang`.
+3. Check the language selector, `lang` URL query parameter, and `document.documentElement.lang`.
 
 ## Writing blog tutorials
 
-1. Check relevant project configuration, scripts, and history before describing how the project works. Distinguish current behavior from historical attempts or GitHub settings that cannot be confirmed from the repository.
-2. Keep the introduction conceptual and put actionable steps afterward, in the order readers will perform them. Explain what commands and configuration do.
+1. Check the relevant project configuration, scripts, and history before describing how the project works. Distinguish current behavior from historical attempts or GitHub settings that cannot be confirmed from the repository.
+2. Keep the introduction conceptual and put actionable steps afterward, in the order the reader will perform them. Explain what commands and configuration do.
 3. Include gotchas only when supported by the project or a verified source, and explain both the symptom and the fix.
 4. Use generic placeholders by default; use the repository's real values when requested and label them as this project's example.
-5. Keep Dutch and English posts aligned and natural in each language.
-6. Blog titles are localized in both language files; post files and dates are registered in `src/utils/blog/blog-utils.ts`.
-7. Keep measured results distinct from general claims. Provider models, prices, and limits can change; do not infer a fixed quota from one test. For the current Codespaces model test, describe the free limit as arriving sooner than expected.
+5. Keep Dutch and English blog posts aligned and natural in each language.
+6. Blog titles are localized in both language files; post files and dates are registered in `src/utils/blog/blog-utils.ts` and displayed in the blog list and open-post dialog.
+7. Markdown for normal posts belongs under `public/blog/nl/` and `public/blog/gb/`. The `eng_only.md` post is intentionally available only in English.
+8. Keep measured results distinct from general claims. Provider models, prices, and limits can change; do not infer a fixed quota from one test.
+9. After adding or editing external documentation links, run `npm run test:doc-links`.
 
 ## Validation
 
 - Tests: `npm test -- --run`
 - Production build: `npm run build`
-- After adding or editing external documentation links, run `npm run test:doc-links`.
-- For styling changes, check for `px` units and standalone color literals.
+- Documentation links: `npm run test:doc-links`
+- For styling changes, check for hardcoded fixed design values in CSS Modules; only central token definitions and media-query breakpoints may contain fixed literals.
 - Publish with `npm run deploy` only after explicit user approval.

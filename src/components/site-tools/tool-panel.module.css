@@ -1,0 +1,23 @@
+.tool {
+  overflow: hidden;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+}
+
+.toolTitle {
+  padding: var(--space-8) var(--space-9);
+  color: var(--text);
+  cursor: pointer;
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-bold);
+}
+
+.toolContent {
+  padding: 0 var(--space-9) var(--space-9);
+}
+
+.description {
+  color: var(--muted);
+  line-height: var(--line-height-description);
+}

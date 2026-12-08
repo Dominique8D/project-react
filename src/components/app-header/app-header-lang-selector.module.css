@@ -5,11 +5,11 @@
 }
 
 .trigger {
-  min-block-size: 2.75rem;
-  min-inline-size: 2.75rem;
+  min-block-size: var(--size-control);
+  min-inline-size: var(--size-control);
   padding: 0;
-  border: 0.08rem solid var(--border);
-  border-radius: 0.25rem;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
   background-color: var(--surface-raised);
   background-position: center;
   background-size: cover;
@@ -17,30 +17,30 @@
 }
 
 .flag {
-  inline-size: 1.25rem;
-  block-size: 1.25rem;
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
 }
 
 .list {
   position: absolute;
   inset-inline-end: 0;
-  inset-block-start: calc(100% + 0.25rem);
-  z-index: 20;
+  inset-block-start: calc(100% + var(--space-3));
+  z-index: var(--layer-menu);
   min-inline-size: 100%;
   margin: 0;
-  padding: 0.25rem;
+  padding: var(--space-3);
   list-style: none;
   background: var(--surface);
-  border: 0.08rem solid var(--border);
-  border-radius: 0.25rem;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
 }
 
 .option {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding-block: 0.5rem;
-  padding-inline: 0.75rem;
+  gap: var(--space-5);
+  padding-block: var(--space-5);
+  padding-inline: var(--space-7);
   color: var(--text);
   cursor: pointer;
 }
@@ -51,5 +51,5 @@
 }
 
 .option[aria-selected='true'] {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }

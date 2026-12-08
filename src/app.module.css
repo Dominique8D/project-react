@@ -1,69 +1,69 @@
 .intro {
-  max-inline-size: 46rem;
-  padding-block: clamp(1rem, 5vh, 3.5rem) 3rem;
+  max-inline-size: var(--width-home);
+  padding-block: var(--spacing-home-top) var(--space-13);
 }
 
 .eyebrow,
 .projectNumber,
 .projectUrl {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--font-size-small);
 }
 
 .eyebrow {
-  margin: 0 0 1rem;
+  margin: 0 0 var(--space-8);
   color: var(--accent-green);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
 }
 
 .intro h1 {
-  max-inline-size: 15ch;
+  max-inline-size: var(--width-hero-copy);
   margin: 0;
-  font-size: clamp(2rem, 5vh, 4.5rem);
-  line-height: 1.12;
+  font-size: var(--font-size-home-title);
+  line-height: var(--line-height-home-title);
   overflow-wrap: anywhere;
 }
 
 .lead {
-  max-inline-size: 56ch;
-  margin-block: 1.5rem 0;
+  max-inline-size: var(--width-lead-copy);
+  margin-block: var(--space-10) 0;
   color: var(--muted);
-  font-size: 1.125rem;
-  line-height: 1.7;
+  font-size: var(--font-size-large);
+  line-height: var(--line-height-lead);
 }
 
 .projects {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-  border-block-start: 0.08rem solid var(--border);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--width-project-card-min)), 1fr));
+  border-block-start: var(--border-width) solid var(--border);
 }
 
 .project {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0.35rem 1rem;
-  padding: 1.5rem 1rem 1.5rem 0;
-  border-block-end: 0.08rem solid var(--border);
+  gap: var(--space-4) var(--space-8);
+  padding: var(--space-10) var(--space-8) var(--space-10) 0;
+  border-block-end: var(--border-width) solid var(--border);
   color: var(--text);
   text-decoration: none;
-  transition: background-color 160ms ease, padding-inline 160ms ease;
+  transition: background-color var(--motion-fast) ease, padding-inline var(--motion-fast) ease;
 }
 
 .project:hover {
-  padding-inline: 1rem;
+  padding-inline: var(--space-8);
   background: var(--surface-raised);
 }
 
 .projectNumber {
   grid-row: span 2;
-  padding-block-start: 0.2rem;
+  padding-block-start: var(--space-2);
   color: var(--accent);
 }
 
 .projectName {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-bold);
 }
 
 .projectUrl {

@@ -2,16 +2,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-block-size: 2.75rem;
-  padding: 0.65rem 1rem;
-  border: 0.08rem solid var(--border);
-  border-radius: 0.25rem;
+  min-block-size: var(--size-control);
+  padding: var(--space-6) var(--space-8);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--text);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   text-align: start;
   cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  transition:
+    background-color var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease;
 }
 
 .button:hover {

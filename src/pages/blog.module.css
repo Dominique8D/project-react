@@ -1,29 +1,29 @@
 .posts {
   display: grid;
-  margin-block-start: 2rem;
-  border-block-start: 0.08rem solid var(--border);
+  margin-block-start: var(--space-11);
+  border-block-start: var(--border-width) solid var(--border);
 }
 
 .post {
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  grid-template-columns: var(--space-13) minmax(0, 1fr) auto;
   align-items: center;
-  gap: 1rem;
-  padding-block: 1.25rem;
-  border-block-end: 0.08rem solid var(--border);
+  gap: var(--space-8);
+  padding-block: var(--space-9);
+  border-block-end: var(--border-width) solid var(--border);
 }
 
 .postDetails h2 {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: var(--font-size-title);
   overflow-wrap: anywhere;
 }
 
 .postDetails time {
   display: block;
-  margin-block-start: 0.35rem;
+  margin-block-start: var(--space-4);
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--font-size-small);
 }
 
 .postNumber {
@@ -33,7 +33,7 @@
 
 @media (max-width: 35rem) {
   .post {
-    grid-template-columns: 2rem minmax(0, 1fr);
+    grid-template-columns: var(--space-11) minmax(0, 1fr);
   }
 
   .post button {

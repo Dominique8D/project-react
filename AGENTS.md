@@ -1,12 +1,17 @@
 # Project instructions
 
-- Read the relevant component, CSS Module, translations, and tests before changing code.
+- Read the relevant component, CSS Module, translation objects, blog content, and tests before changing code.
 - Do not use MUI or Emotion. Build UI with semantic HTML, CSS Modules, and existing shared components.
-- Do not add `px` units or standalone color literals. Use relative units and the central color tokens in `src/providers/theme-provider.module.css`.
-- Add visible copy to both Dutch and English translations.
+- In CSS Modules, use the shared design tokens defined in `src/providers/theme-provider.module.css` for colors, spacing, dimensions, typography, borders, radii, and motion. Do not hardcode fixed design values; retain relative and responsive layout behavior. Percent, viewport, and fractional units are appropriate for fluid layouts. Media-query breakpoints may use literal `rem` values because CSS custom properties are not supported there.
+- Add visible copy to both `src/utils/lang-objects/dutch-lang.tsx` and `src/utils/lang-objects/english-lang.tsx`.
+- Use `useLangTranslation` for visible UI copy and keep the language selector, `lang` URL query parameter, and `document.documentElement.lang` synchronized.
 - Keep custom icons as small, separate imports in `src/icons/`; use `currentColor`.
 - Preserve keyboard access, visible focus, color contrast, and reduced-motion support.
 - After UI changes, run `npm test -- --run` and `npm run build`.
+- Use HashRouter routes for `/`, `/blog`, and `/site-tools`; keep navigation and routes aligned.
+- Treat language and theme state as URL/provider state. `nl` and `gb` are the supported language values, and `document.documentElement.lang` must stay synchronized.
+- Register blog posts in `src/utils/blog/blog-utils.ts`, add matching Markdown under `public/blog/nl/` and `public/blog/gb/`, and localize post titles in both translation files.
+- When writing blog tutorials, check the project configuration and scripts first, distinguish current behavior from historical attempts, order actionable steps clearly, and include only verified gotchas. Keep Dutch and English posts aligned.
 - Never commit, push, or deploy without the user's explicit approval.
 - Use neutral, matter-of-fact language in documentation and user-facing content.
 - Keep documentation concise and actionable; remove repetition and unnecessary background.
@@ -17,4 +22,4 @@
 - Introduce scripts and commands before referring to them, and state when the reader must add configuration rather than implying it already exists.
 - Order instructions in the sequence the reader will perform them; explain GitHub-managed workflows separately from command-line deployment tools.
 - Use official documentation titles in their original language. Bold key terms where helpful, but do not color every bold phrase.
-- Consult `skills.md` and the matching OpenCode skill for task-specific workflows.
+- Consult `.opencode/skills/project-workflows/SKILL.md` for task-specific workflows.

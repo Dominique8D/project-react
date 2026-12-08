@@ -1,0 +1,45 @@
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--width-tool-control-min)), 1fr));
+  gap: var(--space-8);
+}
+
+.control {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-8);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-tool-control);
+  color: var(--text);
+}
+
+.range {
+  display: flex;
+  align-items: center;
+  gap: var(--space-7);
+}
+
+.range input {
+  flex: none;
+  max-inline-size: var(--width-color-input-max);
+  min-block-size: var(--size-color-input);
+  padding: var(--space-1);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.preview {
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+  flex: none;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-circle);
+}
+
+.range output {
+  min-inline-size: var(--width-color-output);
+  color: var(--muted);
+  text-align: end;
+}
