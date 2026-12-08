@@ -100,6 +100,46 @@ test('offers all custom theme color controls', () => {
   });
 });
 
+test('exports the current custom theme as CSS for the theme provider', () => {
+  window.history.replaceState(null, '', '/');
+  render(
+    <LanguageProvider>
+      <ThemeProviderWrapper>
+        <SiteToolsPage />
+      </ThemeProviderWrapper>
+    </LanguageProvider>,
+  );
+
+  Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+    configurable: true,
+    value() {
+      this.open = true;
+    },
+  });
+  Object.defineProperty(HTMLDialogElement.prototype, 'close', {
+    configurable: true,
+    value() {
+      this.open = false;
+    },
+  });
+  const exportButton = screen.getByRole('button', { name: 'Export' });
+  const errorLabel = screen.getByText('Foutmeldingen');
+  expect(exportButton.parentElement).toBe(errorLabel.parentElement?.parentElement);
+  fireEvent.click(exportButton);
+
+  const exportField = screen.getByRole('textbox', { name: 'CSS-thema' });
+  expect(exportField.getAttribute('aria-readonly')).toBe('true');
+  expect(exportField.textContent).toContain("--surface: #1d2638;");
+  expect(exportField.textContent).toContain('--accent-contrast: #1d2638;');
+  expect(screen.getAllByLabelText('CSS-thema')).toHaveLength(1);
+  expect(exportField.querySelectorAll('[aria-hidden="true"]')).toHaveLength(10);
+
+  fireEvent.change(screen.getByLabelText('Hoofdkleur'), { target: { value: '#ff0000' } });
+  expect(exportField.textContent).toContain('--main: #ff0000;');
+  fireEvent.click(screen.getByRole('button', { name: 'Sluiten' }));
+  expect(screen.queryByRole('dialog')).toBeNull();
+});
+
 test('renders a useful translated 404 page', () => {
   render(
     <LanguageProvider>

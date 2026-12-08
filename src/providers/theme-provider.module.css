@@ -118,6 +118,14 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/*
+ * Semantic theme variables.
+ *
+ * These variables are the UI-facing API: components use --surface, --text,
+ * --accent, and the other variables below instead of choosing raw colors.
+ * The base block defines the light theme. The dark and custom blocks only
+ * override the semantic variables that correspond to their selected mode.
+ */
 .app {
   --surface: oklch(98% 0.012 225);
   --surface-raised: oklch(94% 0.022 220);
@@ -139,6 +147,10 @@
   color-scheme: light;
 }
 
+/*
+ * Dark mode overrides the light-theme base values directly. It does not
+ * introduce another variable layer.
+ */
 .app[data-theme='dark'] {
   color-scheme: dark;
   --surface: oklch(18% 0.025 240);
@@ -153,6 +165,17 @@
   --error: oklch(76% 0.14 25);
 }
 
+  /*
+   * Custom mode bridges runtime --theme-* values to the same semantic
+   * variables used by light and dark mode. ThemeProviderWrapper creates
+   * --theme-* on this element from React state. For example:
+   *
+   * --theme-background -> --surface
+   * --theme-text        -> --text
+   * --theme-accent      -> --accent
+   *
+   * Components should continue using only the semantic variables above.
+   */
 .app[data-theme='custom'] {
   color-scheme: dark;
   --surface: var(--theme-background);

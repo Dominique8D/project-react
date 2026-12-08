@@ -44,6 +44,34 @@ npm run test:doc-links
 - Prefer semantic HTML and small shared components from `src/components/common/`.
 - Custom SVG icons live in `src/icons/` and are imported individually.
 
+### Theme variables
+
+The app has two kinds of CSS variables for colors:
+
+- Semantic variables such as `--surface`, `--surface-raised`, `--text`,
+  `--muted`, `--border`, `--main`, `--accent`, and `--error` are the interface
+  used by components.
+- Custom-theme input variables such as `--theme-background`, `--theme-text`,
+  and `--theme-accent` exist only to supply values selected in custom mode.
+
+The `.app` block defines the light theme. The
+`[data-theme='dark']` block overrides the semantic variables directly with
+dark-theme values. The `[data-theme='custom']` block maps each custom-theme
+input variable to the matching semantic variable.
+
+For custom mode, the full data flow is:
+
+```text
+customTheme React state
+  -> --theme-* inline variables on .app
+  -> semantic variables such as --surface and --text
+  -> component CSS
+```
+
+The default custom-theme values are in `DEFAULT_CUSTOM_THEME` in
+`src/providers/theme-provider-wrapper.tsx`. Components should use semantic
+variables and should not read `--theme-*` directly.
+
 ## Languages
 
 Supported languages are Dutch (`nl`) and English (`gb`). Translations live in `src/utils/lang-objects/`. Keep both language files aligned and test visible copy and the document language when changing language behavior.

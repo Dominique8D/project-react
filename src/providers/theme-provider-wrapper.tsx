@@ -8,6 +8,8 @@ export const DARK = 'dark';
 export const CUSTOM = 'custom';
 export type ThemeMode = typeof LIGHT | typeof DARK | typeof CUSTOM;
 
+// Default values for custom-theme input variables. ThemeProviderWrapper turns
+// these fields into --theme-* CSS variables only when mode is "custom".
 const DEFAULT_CUSTOM_THEME = {
   background: '#1d2638',
   surfaceRaised: '#2a354b',
@@ -60,6 +62,9 @@ export const ThemeProviderWrapper: React.FC<ThemeProviderProps> = ({ children })
     setCustomTheme((previousTheme) => ({ ...previousTheme, [key]: value }));
   };
 
+  // Runtime bridge:
+  // customTheme state -> --theme-* variables -> .app's semantic variables
+  // in theme-provider.module.css. Light and dark mode do not use this bridge.
   const themeStyle: ThemeStyle = {
     '--theme-background': customTheme.background,
     '--theme-surface-raised': customTheme.surfaceRaised,
