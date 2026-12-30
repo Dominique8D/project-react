@@ -5,7 +5,9 @@ description: Implement repository tasks with Handle it, Collaborate, or Guide me
 
 Choose one work mode for each task. Use the mode the user names. If no mode is supplied, ask the user to choose before starting and suggest **Collaborate** as the repository's recommended default; do not silently select it. A user can change modes at any time, including for a single step.
 
-When asking the user to choose, show the mode names with these consistent colored markers: 🔵 **Handle it**, 🟣 **Collaborate**, and 🟢 **Guide me**. After a selection, acknowledge it with the matching marker and format, such as `🟣 (Collaborate) selected`. Use markers rather than relying on colored text, which may not render consistently across agent clients.
+When adding or changing agent-related files, including agent definitions, skills, prompts, or workflows, update the corresponding OpenCode and GitHub Copilot files in the same change. Check both `.opencode/` and `.github/` before finishing.
+
+When asking the user to choose, show the mode names with these consistent colored markers: 🔵 **Handle it**, 🟣 **Collaborate**, and 🟢 **Guide me**. After a selection, acknowledge it with the matching marker and format, such as `🟣 Collaborate selected`. Use markers rather than relying on colored text, which may not render consistently across agent clients.
 
 ## Handle it
 
