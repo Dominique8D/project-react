@@ -7,7 +7,121 @@ import { ThemeProviderWrapper } from './providers/theme-provider-wrapper';
 import SiteToolsPage from './pages/site-tools';
 import Page404 from './pages/page-404';
 
-test('renders Project React', () => {
+const TEST_NAMES = {
+  home: 'renders the English homepage',
+  languageSwitch: 'updates translated content and document language when language changes',
+  theme: 'applies custom theme colors and links to site tools',
+  preview: 'previews custom colors in the app while adjusting a color control',
+  colorControls: 'offers all custom theme color controls',
+  export: 'exports the current custom theme as CSS for the theme provider',
+  notFound: 'renders a useful translated 404 page',
+};
+const URLS = {
+  englishHome: '/?lang=gb',
+  dutchHome: '/?lang=nl',
+  blog: '#/blog',
+  siteTools: '#/site-tools',
+  home: '#/',
+};
+const ROLES = {
+  button: 'button',
+  option: 'option',
+  link: 'link',
+  heading: 'heading',
+  textbox: 'textbox',
+  dialog: 'dialog',
+};
+const SELECTORS = {
+  navigationLinks: 'nav a',
+  customThemeApp: '[data-theme="custom"]',
+  hiddenExportContent: '[aria-hidden="true"]',
+};
+const ATTRIBUTES = {
+  href: 'href',
+  style: 'style',
+  type: 'type',
+  readOnly: 'aria-readonly',
+};
+const HTML_INPUT_TYPES = {
+  color: 'color',
+};
+const ATTRIBUTE_VALUES = {
+  enabled: 'true',
+};
+const DIALOG_METHODS = {
+  show: 'showModal',
+  close: 'close',
+};
+const HISTORY = {
+  state: null,
+  title: '',
+};
+const TEXT = {
+  projectTitle: /Project React/i,
+  englishHomeTitle: /Welcome to Project React GB-EN/i,
+  englishHomeDescription: /A React portfolio for exploring new ideas and technologies/,
+  englishOtherProjects: /The links below lead to more projects/,
+  gameDevelopment: 'Game development',
+  languageSwitchDutch: 'Taalkeuze — huidige taal: Nederlands',
+  dutchEnglishOption: 'Engels',
+  darkThemeButton: 'Theme — Dark',
+  customThemeOption: 'Custom',
+  accent: 'Accent',
+  mainColor: 'Main color',
+  themeCss: 'Theme CSS',
+  themeExportButton: 'Export',
+  themeErrorLabel: 'Errors',
+  close: 'Close',
+  dutchHomeDescription: /Een React-portfolio om nieuwe ideeën en technologieën te verkennen/,
+  dutchOtherProjects: /Via de linkjes hieronder vind je ook meer projecten/,
+  dutchNotFoundTitle: 'Pagina niet gevonden',
+  dutchNotFoundDescription: 'Deze pagina bestaat niet of de link is verplaatst.',
+  dutchHomeLink: 'Terug naar start',
+  englishNotFoundTitle: 'Page not found',
+  englishHomeLink: 'Back to home',
+  englishDocumentLanguage: 'en-GB',
+};
+const THEME_COLOR_LABELS = [
+  'Background',
+  'Raised surface',
+  'Text',
+  'Muted text',
+  'Borders',
+  'Main color',
+  'Accent',
+  'Success',
+  'Errors',
+];
+const THEME_COLOR_LABEL_PATTERN = new RegExp(THEME_COLOR_LABELS.join('|'));
+const COLORS = {
+  red: '#ff0000',
+  defaultCustomBackground: '#1d2638',
+};
+const CSS_VARIABLES = {
+  themeAccent: '--theme-accent',
+  themeMain: '--theme-main',
+  main: 'var(--main)',
+  surface: '--surface',
+  accentContrast: '--accent-contrast',
+  mainColor: '--main',
+};
+const EXPECTED = {
+  navigationLinks: [URLS.blog, URLS.siteTools],
+  themeAccentStyle: `${CSS_VARIABLES.themeAccent}: ${COLORS.red}`,
+  themeMainStyle: `${CSS_VARIABLES.themeMain}: ${COLORS.red}`,
+  mainColorStyle: CSS_VARIABLES.main,
+  exportedSurface: `${CSS_VARIABLES.surface}: ${COLORS.defaultCustomBackground};`,
+  exportedAccentContrast: `${CSS_VARIABLES.accentContrast}: ${COLORS.defaultCustomBackground};`,
+  exportedMain: `${CSS_VARIABLES.mainColor}: ${COLORS.red};`,
+};
+const COUNTS = {
+  themeColors: THEME_COLOR_LABELS.length,
+  exportSwatches: 10,
+  singleCssField: 1,
+};
+
+test(TEST_NAMES.home, () => {
+  window.history.replaceState(HISTORY.state, HISTORY.title, URLS.englishHome);
   render(
     <LanguageProvider>
       <ThemeProviderWrapper>
@@ -16,13 +130,14 @@ test('renders Project React', () => {
       </ThemeProviderWrapper>
     </LanguageProvider>,
   );
-  const linkElement = screen.getByText(/Project React/i);
-  expect(linkElement).toBeDefined();
-  expect(screen.getByText(/Een React-portfolio om nieuwe ideeën en technologieën te verkennen/)).toBeDefined();
-  expect(screen.getByText(/Via de linkjes hieronder vind je ook meer projecten/)).toBeDefined();
+  expect(screen.getByText(TEXT.projectTitle)).toBeDefined();
+  expect(screen.getByText(TEXT.englishHomeTitle)).toBeDefined();
+  expect(screen.getByText(TEXT.englishHomeDescription)).toBeDefined();
+  expect(screen.getByText(TEXT.englishOtherProjects)).toBeDefined();
 });
 
-test('updates translated content and document language when language changes', () => {
+test(TEST_NAMES.languageSwitch, () => {
+  window.history.replaceState(HISTORY.state, HISTORY.title, URLS.dutchHome);
   render(
     <LanguageProvider>
       <ThemeProviderWrapper>
@@ -32,18 +147,18 @@ test('updates translated content and document language when language changes', (
     </LanguageProvider>,
   );
 
-  fireEvent.click(screen.getByRole('button', { name: 'Taalkeuze — huidige taal: Nederlands' }));
-  fireEvent.click(screen.getByRole('option', { name: 'Engels' }));
+  fireEvent.click(screen.getByRole(ROLES.button, { name: TEXT.languageSwitchDutch }));
+  fireEvent.click(screen.getByRole(ROLES.option, { name: TEXT.dutchEnglishOption }));
 
-  expect(screen.getByText(/Welcome to Project React GB-EN/i)).toBeDefined();
-  expect(screen.getByText(/A React portfolio for exploring new ideas and technologies/)).toBeDefined();
-  expect(screen.getByText(/The links below lead to more projects/)).toBeDefined();
-  expect(screen.getByText('Game development')).toBeDefined();
-  expect(document.documentElement.lang).toBe('en-GB');
+  expect(screen.getByText(TEXT.englishHomeTitle)).toBeDefined();
+  expect(screen.getByText(TEXT.englishHomeDescription)).toBeDefined();
+  expect(screen.getByText(TEXT.englishOtherProjects)).toBeDefined();
+  expect(screen.getByText(TEXT.gameDevelopment)).toBeDefined();
+  expect(document.documentElement.lang).toBe(TEXT.englishDocumentLanguage);
 });
 
-test('applies custom theme colors and links to site tools', () => {
-  window.history.replaceState(null, '', '/');
+test(TEST_NAMES.theme, () => {
+  window.history.replaceState(HISTORY.state, HISTORY.title, URLS.englishHome);
   const { container } = render(
     <LanguageProvider>
       <ThemeProviderWrapper>
@@ -53,20 +168,22 @@ test('applies custom theme colors and links to site tools', () => {
     </LanguageProvider>,
   );
 
-  const navLinks = Array.from(container.querySelectorAll('nav a'));
-  expect(navLinks.map((link) => link.getAttribute('href'))).toEqual(['#/blog', '#/site-tools']);
-  fireEvent.click(screen.getByRole('button', { name: 'Thema — Donker' }));
-  fireEvent.click(screen.getByRole('option', { name: 'Custom' }));
+  const navLinks = Array.from(container.querySelectorAll(SELECTORS.navigationLinks));
+  expect(navLinks.map((link) => link.getAttribute(ATTRIBUTES.href))).toEqual(
+    EXPECTED.navigationLinks,
+  );
+  fireEvent.click(screen.getByRole(ROLES.button, { name: TEXT.darkThemeButton }));
+  fireEvent.click(screen.getByRole(ROLES.option, { name: TEXT.customThemeOption }));
 
-  const app = container.querySelector('[data-theme="custom"]');
+  const app = container.querySelector(SELECTORS.customThemeApp);
   expect(app).not.toBeNull();
 
-  fireEvent.change(screen.getByLabelText('Accent'), { target: { value: '#ff0000' } });
-  expect(app?.getAttribute('style')).toContain('--theme-accent: #ff0000');
+  fireEvent.change(screen.getByLabelText(TEXT.accent), { target: { value: COLORS.red } });
+  expect(app?.getAttribute(ATTRIBUTES.style)).toContain(EXPECTED.themeAccentStyle);
 });
 
-test('previews custom colors in the app while adjusting a color control', () => {
-  window.history.replaceState(null, '', '/');
+test(TEST_NAMES.preview, () => {
+  window.history.replaceState(HISTORY.state, HISTORY.title, URLS.englishHome);
   const { container } = render(
     <LanguageProvider>
       <ThemeProviderWrapper>
@@ -75,16 +192,18 @@ test('previews custom colors in the app while adjusting a color control', () => 
     </LanguageProvider>,
   );
 
-  fireEvent.change(screen.getByLabelText('Hoofdkleur'), { target: { value: '#ff0000' } });
+  fireEvent.change(screen.getByLabelText(TEXT.mainColor), { target: { value: COLORS.red } });
 
-  const app = container.querySelector('[data-theme="custom"]');
+  const app = container.querySelector(SELECTORS.customThemeApp);
   expect(app).not.toBeNull();
-  expect(app?.getAttribute('style')).toContain('--theme-main: #ff0000');
-  expect(screen.getByLabelText('Hoofdkleur').getAttribute('style')).toContain('var(--main)');
+  expect(app?.getAttribute(ATTRIBUTES.style)).toContain(EXPECTED.themeMainStyle);
+  expect(screen.getByLabelText(TEXT.mainColor).getAttribute(ATTRIBUTES.style)).toContain(
+    EXPECTED.mainColorStyle,
+  );
 });
 
-test('offers all custom theme color controls', () => {
-  window.history.replaceState(null, '', '/');
+test(TEST_NAMES.colorControls, () => {
+  window.history.replaceState(HISTORY.state, HISTORY.title, URLS.englishHome);
   render(
     <LanguageProvider>
       <ThemeProviderWrapper>
@@ -93,15 +212,15 @@ test('offers all custom theme color controls', () => {
     </LanguageProvider>,
   );
 
-  const colorControls = screen.getAllByLabelText(/Achtergrond|Verhoogde achtergrond|Tekst|Subtiele tekst|Randen|Hoofdkleur|Accent|Succes|Foutmeldingen/);
-  expect(colorControls).toHaveLength(9);
+  const colorControls = screen.getAllByLabelText(THEME_COLOR_LABEL_PATTERN);
+  expect(colorControls).toHaveLength(COUNTS.themeColors);
   colorControls.forEach((control) => {
-    expect(control.getAttribute('type')).toBe('color');
+    expect(control.getAttribute(ATTRIBUTES.type)).toBe(HTML_INPUT_TYPES.color);
   });
 });
 
-test('exports the current custom theme as CSS for the theme provider', () => {
-  window.history.replaceState(null, '', '/');
+test(TEST_NAMES.export, () => {
+  window.history.replaceState(HISTORY.state, HISTORY.title, URLS.englishHome);
   render(
     <LanguageProvider>
       <ThemeProviderWrapper>
@@ -110,37 +229,40 @@ test('exports the current custom theme as CSS for the theme provider', () => {
     </LanguageProvider>,
   );
 
-  Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+  Object.defineProperty(HTMLDialogElement.prototype, DIALOG_METHODS.show, {
     configurable: true,
     value() {
       this.open = true;
     },
   });
-  Object.defineProperty(HTMLDialogElement.prototype, 'close', {
+  Object.defineProperty(HTMLDialogElement.prototype, DIALOG_METHODS.close, {
     configurable: true,
     value() {
       this.open = false;
     },
   });
-  const exportButton = screen.getByRole('button', { name: 'Export' });
-  const errorLabel = screen.getByText('Foutmeldingen');
+  const exportButton = screen.getByRole(ROLES.button, { name: TEXT.themeExportButton });
+  const errorLabel = screen.getByText(TEXT.themeErrorLabel);
   expect(exportButton.parentElement).toBe(errorLabel.parentElement?.parentElement);
   fireEvent.click(exportButton);
 
-  const exportField = screen.getByRole('textbox', { name: 'CSS-thema' });
-  expect(exportField.getAttribute('aria-readonly')).toBe('true');
-  expect(exportField.textContent).toContain("--surface: #1d2638;");
-  expect(exportField.textContent).toContain('--accent-contrast: #1d2638;');
-  expect(screen.getAllByLabelText('CSS-thema')).toHaveLength(1);
-  expect(exportField.querySelectorAll('[aria-hidden="true"]')).toHaveLength(10);
+  const exportField = screen.getByRole(ROLES.textbox, { name: TEXT.themeCss });
+  expect(exportField.getAttribute(ATTRIBUTES.readOnly)).toBe(ATTRIBUTE_VALUES.enabled);
+  expect(exportField.textContent).toContain(EXPECTED.exportedSurface);
+  expect(exportField.textContent).toContain(EXPECTED.exportedAccentContrast);
+  expect(screen.getAllByLabelText(TEXT.themeCss)).toHaveLength(COUNTS.singleCssField);
+  expect(exportField.querySelectorAll(SELECTORS.hiddenExportContent)).toHaveLength(
+    COUNTS.exportSwatches,
+  );
 
-  fireEvent.change(screen.getByLabelText('Hoofdkleur'), { target: { value: '#ff0000' } });
-  expect(exportField.textContent).toContain('--main: #ff0000;');
-  fireEvent.click(screen.getByRole('button', { name: 'Sluiten' }));
-  expect(screen.queryByRole('dialog')).toBeNull();
+  fireEvent.change(screen.getByLabelText(TEXT.mainColor), { target: { value: COLORS.red } });
+  expect(exportField.textContent).toContain(EXPECTED.exportedMain);
+  fireEvent.click(screen.getByRole(ROLES.button, { name: TEXT.close }));
+  expect(screen.queryByRole(ROLES.dialog)).toBeNull();
 });
 
-test('renders a useful translated 404 page', () => {
+test(TEST_NAMES.notFound, () => {
+  window.history.replaceState(HISTORY.state, HISTORY.title, URLS.dutchHome);
   render(
     <LanguageProvider>
       <ThemeProviderWrapper>
@@ -150,13 +272,17 @@ test('renders a useful translated 404 page', () => {
     </LanguageProvider>,
   );
 
-  expect(screen.getByRole('heading', { name: 'Pagina niet gevonden' })).toBeDefined();
-  expect(screen.getByText('Deze pagina bestaat niet of de link is verplaatst.')).toBeDefined();
-  expect(screen.getByRole('link', { name: 'Terug naar start' }).getAttribute('href')).toBe('#/');
+  expect(screen.getByRole(ROLES.heading, { name: TEXT.dutchNotFoundTitle })).toBeDefined();
+  expect(screen.getByText(TEXT.dutchNotFoundDescription)).toBeDefined();
+  expect(
+    screen.getByRole(ROLES.link, { name: TEXT.dutchHomeLink }).getAttribute(ATTRIBUTES.href),
+  ).toBe(URLS.home);
 
-  fireEvent.click(screen.getByRole('button', { name: 'Taalkeuze — huidige taal: Nederlands' }));
-  fireEvent.click(screen.getByRole('option', { name: 'Engels' }));
+  fireEvent.click(screen.getByRole(ROLES.button, { name: TEXT.languageSwitchDutch }));
+  fireEvent.click(screen.getByRole(ROLES.option, { name: TEXT.dutchEnglishOption }));
 
-  expect(screen.getByRole('heading', { name: 'Page not found' })).toBeDefined();
-  expect(screen.getByRole('link', { name: 'Back to home' }).getAttribute('href')).toBe('#/');
+  expect(screen.getByRole(ROLES.heading, { name: TEXT.englishNotFoundTitle })).toBeDefined();
+  expect(
+    screen.getByRole(ROLES.link, { name: TEXT.englishHomeLink }).getAttribute(ATTRIBUTES.href),
+  ).toBe(URLS.home);
 });

@@ -1,12 +1,16 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import { DutchLang } from './utils/lang-objects/dutch-lang';
-import { EnglishLang } from './utils/lang-objects/english-lang';
+import { DutchCommonLang } from './utils/lang-objects/common/nl';
+import { EnglishCommonLang } from './utils/lang-objects/common/gb';
+import { DutchBlogLang } from './utils/lang-objects/blog/nl';
+import { EnglishBlogLang } from './utils/lang-objects/blog/gb';
+import { DutchSiteToolsLang } from './utils/lang-objects/site-tools/nl';
+import { EnglishSiteToolsLang } from './utils/lang-objects/site-tools/gb';
 
 // https://react.i18next.com/guides/quick-start
 const resources = {
-  nl: DutchLang,
-  gb: EnglishLang,
+  nl: { common: DutchCommonLang, blog: DutchBlogLang, siteTools: DutchSiteToolsLang },
+  gb: { common: EnglishCommonLang, blog: EnglishBlogLang, siteTools: EnglishSiteToolsLang },
 };
 
 i18n

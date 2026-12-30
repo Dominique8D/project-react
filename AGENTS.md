@@ -9,16 +9,22 @@
 - Preserve keyboard access, visible focus, color contrast, and reduced-motion support.
 - Use HashRouter routes for `/`, `/blog`, and `/site-tools`; keep navigation and routes aligned.
 - Treat language and theme state as URL/provider state. `nl` and `gb` are the supported language values, and `document.documentElement.lang` must stay synchronized.
+- For every feature request that changes delivered site assets, consider and communicate the expected production bundle-size impact before implementation. Prefer avoiding dependencies when a lightweight implementation meets the requirement. Measure the production JavaScript and CSS before and after the change (raw and gzip) when feasible, and report the actual delta. Use 10 KB gzip of additional JavaScript and CSS per feature as a soft review threshold: pause and discuss an expected increase above it, but do not treat it as a hard cap.
 
 ## Translation and localization
 
-- Add visible copy to both `src/utils/lang-objects/dutch-lang.tsx` and `src/utils/lang-objects/english-lang.tsx`.
+- Add visible copy to the matching `src/utils/lang-objects/<namespace>/nl.ts` and `gb.ts` files. Register new namespaces in `src/i18n.ts`.
 - When a feature requires translating UI copy or blog content, invoke the `translation` skill before translating and follow its manual or automatic review workflow. Use `.opencode/skills/translation/SKILL.md` in OpenCode and `.github/skills/translation/SKILL.md` in GitHub Copilot.
 - Use `useLangTranslation` for visible UI copy and keep the language selector, `lang` URL query parameter, and `document.documentElement.lang` synchronized.
 
+## Tests
+
+- Prefer English (`gb`) for UI tests. Set the test URL to `?lang=gb` before rendering and use the English translation strings. Keep Dutch expectations in tests that specifically verify Dutch copy or language switching.
+- In tests, define fixed text and values as named constants near the top of each file, grouped by purpose. This includes test names, UI copy, colors, URLs, selectors, dates, coordinates, CSS values, mock data, and expected outputs; avoid embedding them inline in test bodies.
+
 ## Blog and documentation
 
-- Register blog posts in `src/utils/blog/blog-utils.ts`, add matching Markdown under `public/blog/nl/` and `public/blog/gb/`, and localize post titles in both translation files.
+- Register blog posts in `src/utils/blog/blog-utils.ts`, add matching Markdown under `public/blog/nl/` and `public/blog/gb/`, and localize post titles in `src/utils/lang-objects/blog/nl.ts` and `gb.ts`.
 - When writing blog tutorials, check the project configuration and scripts first, distinguish current behavior from historical attempts, order actionable steps clearly, and include only verified gotchas. Keep Dutch and English posts aligned.
 - Use neutral, matter-of-fact language in documentation and user-facing content.
 - Keep documentation concise and actionable; remove repetition and unnecessary background.

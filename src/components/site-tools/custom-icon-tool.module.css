@@ -1,0 +1,223 @@
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--width-tool-control-min), 1fr));
+  gap: var(--space-7);
+  margin-block: var(--space-8);
+}
+
+.galleryItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  min-inline-size: 0;
+  padding: var(--space-6);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-tool-control);
+  color: var(--text);
+}
+
+.preview {
+  display: block;
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+  flex: none;
+}
+
+.openButton,
+.actionButton,
+.closeButton,
+.iconChoice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  min-block-size: var(--size-control);
+  padding: var(--space-5) var(--space-7);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--main);
+  cursor: pointer;
+  font: inherit;
+}
+
+.openButton,
+.iconChoice {
+  color: var(--text);
+}
+
+.iconChoice {
+  justify-content: flex-start;
+  inline-size: 100%;
+  text-align: start;
+}
+
+.iconChoice[aria-pressed='true'],
+.actionButton[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: var(--font-weight-bold);
+}
+
+.actionButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.dialog {
+  inline-size: min(100%, var(--width-dialog));
+  max-inline-size: calc(100% - var(--space-8));
+  max-block-size: calc(100% - var(--space-8));
+  overflow: auto;
+  padding: var(--space-8);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.dialog::backdrop {
+  background: color-mix(
+    in srgb,
+    var(--color-canvas-text) var(--dialog-backdrop-opacity),
+    var(--color-transparent)
+  );
+}
+
+.dialogHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  margin-block-end: var(--space-8);
+}
+
+.dialogHeader h2 {
+  margin: 0;
+  font-size: var(--font-size-title);
+}
+
+.closeButton {
+  flex: none;
+  padding: var(--space-3);
+}
+
+.warning {
+  padding: var(--space-7);
+  border-inline-start: var(--border-width-accent) solid var(--error);
+  background: var(--surface-raised);
+  line-height: var(--line-height-description);
+}
+
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 2fr);
+  gap: var(--space-8);
+}
+
+.iconList,
+.editArea,
+.exportArea {
+  display: grid;
+  align-content: start;
+  gap: var(--space-7);
+  min-inline-size: 0;
+}
+
+.iconChoice {
+  justify-content: flex-start;
+  min-inline-size: 0;
+}
+
+.iconChoice span {
+  overflow-wrap: anywhere;
+}
+
+.nameControl {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.nameControl input {
+  min-block-size: var(--size-control);
+  padding: var(--space-5) var(--space-7);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.toolbar,
+.iconActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+.help {
+  margin: 0;
+  color: var(--muted);
+  line-height: var(--line-height-description);
+}
+
+.canvas {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  color: var(--text);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.canvas:focus-visible {
+  outline: var(--border-width-focus) solid var(--accent);
+  outline-offset: var(--border-width-focus);
+}
+
+.shape {
+  cursor: move;
+}
+
+.shape:focus,
+.shape[data-selected='true'] {
+  stroke: var(--accent);
+}
+
+.shape:focus {
+  outline: none;
+}
+
+.emptyState {
+  display: grid;
+  align-content: start;
+  gap: var(--space-7);
+}
+
+.exportArea label {
+  font-weight: var(--font-weight-semibold);
+}
+
+.exportField {
+  inline-size: 100%;
+  min-block-size: 40vh;
+  resize: vertical;
+  padding: var(--space-7);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font-family: monospace;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-description);
+  white-space: pre;
+}
+
+@media (max-width: 38rem) {
+  .editor {
+    grid-template-columns: 1fr;
+  }
+}

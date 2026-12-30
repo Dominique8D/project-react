@@ -82,6 +82,16 @@ npm run test:doc-links
 - Prefer semantic HTML and small shared components from `src/components/common/`.
 - Custom SVG icons live in `src/icons/` and are imported individually.
 
+## Bundle size
+
+For each feature that changes delivered site assets, consider and communicate
+the expected production bundle-size impact before implementation. Prefer
+lightweight solutions and avoid dependencies when they are not needed. Measure
+the production JavaScript and CSS before and after a feature (raw and gzip)
+when feasible, and report the actual delta. Use 10 KB gzip of additional
+JavaScript and CSS per feature as a soft review threshold: discuss an expected
+increase above it, but do not treat it as a hard cap.
+
 ### Theme variables
 
 The app has two kinds of CSS variables for colors:
@@ -112,7 +122,26 @@ variables and should not read `--theme-*` directly.
 
 ## Languages
 
-Supported languages are Dutch (`nl`) and English (`gb`). Translations live in `src/utils/lang-objects/`. Keep both language files aligned and test visible copy and the document language when changing language behavior.
+Supported languages are Dutch (`nl`) and English (`gb`). Translation files are
+grouped by i18next namespace and language in
+[src/utils/lang-objects/](./src/utils/lang-objects/):
+
+```text
+common/nl.ts, common/gb.ts
+blog/nl.ts, blog/gb.ts
+site-tools/nl.ts, site-tools/gb.ts
+```
+
+[src/i18n.ts](./src/i18n.ts) registers each pair under its namespace for both
+languages. Components select a namespace with
+[`useLangTranslation`](./src/custom-hooks/use-lang-translation.tsx), for example
+`useLangTranslation('siteTools')`, then request keys from that namespace with
+`t('customIconsTitle')`.
+
+When adding visible copy, update the matching `nl.ts` and `gb.ts` files in the
+relevant namespace. Keep their keys aligned; register any new namespace in
+`src/i18n.ts`. Keep shared site-wide copy in `common` and domain-specific copy
+in its own namespace.
 
 ## Deployment
 

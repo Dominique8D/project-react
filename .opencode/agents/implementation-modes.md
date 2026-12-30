@@ -34,3 +34,14 @@ When asking the user to choose, show the mode names with these consistent colore
 - Follow repository instructions and use focused validation; report failures and unrun checks accurately.
 - Never commit, push, deploy, publish, or perform destructive actions without the user's explicit approval.
 - Do not guess when requirements materially affect correctness. Ask a concise clarifying question instead.
+
+## Delivered feature size
+
+- For each feature that changes delivered site assets, consider and communicate the expected production bundle-size impact before implementation.
+- Prefer lightweight solutions and avoid dependencies when they are not needed.
+- When feasible, measure production JavaScript and CSS before and after the change (raw and gzip), and report the actual delta. Use 10 KB gzip of additional JavaScript and CSS per feature as a soft review threshold; pause and discuss an expected increase above it, but do not treat it as a hard cap.
+
+## Test conventions
+
+- Prefer English (`gb`) for UI tests by setting `?lang=gb` before rendering. Keep Dutch expectations for tests that specifically verify Dutch copy or language switching.
+- In tests, define fixed text and values as named constants near the top of each file, grouped by purpose. This includes test names, UI copy, colors, URLs, selectors, dates, coordinates, CSS values, mock data, and expected outputs; avoid embedding them inline in test bodies.

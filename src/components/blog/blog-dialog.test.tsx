@@ -4,30 +4,42 @@ import '../../i18n';
 import { LanguageProvider } from '../../context/language-context';
 import BlogDialog from './blog-dialog';
 
+const TEST_NAME = 'closes on backdrop clicks but not on dialog content clicks';
+const TEST_URL = '/?lang=gb';
+const HISTORY = {
+  state: null,
+  title: '',
+};
+const SELECTED_POST = {
+  titleKey: 'posts.codespacesPages',
+  file: '/blog/gb/codespaces_pages.md',
+  publishedAt: '2026-11-20',
+};
+const SELECTORS = {
+  dialog: 'dialog',
+  content: 'article',
+};
+const ERRORS = {
+  missingDialogContent: 'The blog dialog content was not rendered',
+};
+
 vi.mock('./blog-post', () => ({
   default: () => null,
 }));
 
-test('closes when the dialog backdrop is clicked, but not when its content is clicked', () => {
+test(TEST_NAME, () => {
+  window.history.replaceState(HISTORY.state, HISTORY.title, TEST_URL);
   const handleClose = vi.fn();
   const { container } = render(
     <LanguageProvider>
-      <BlogDialog
-        handleClose={handleClose}
-        open={false}
-        selectedPost={{
-          titleKey: 'posts.codespacesPages',
-          file: '/blog/nl/codespaces_pages.md',
-          publishedAt: '2026-11-20',
-        }}
-      />
+      <BlogDialog handleClose={handleClose} open={false} selectedPost={SELECTED_POST} />
     </LanguageProvider>,
   );
-  const dialog = container.querySelector('dialog');
-  const content = container.querySelector('article');
+  const dialog = container.querySelector(SELECTORS.dialog);
+  const content = container.querySelector(SELECTORS.content);
 
   if (dialog === null || content === null) {
-    throw new Error('The blog dialog content was not rendered');
+    throw new Error(ERRORS.missingDialogContent);
   }
 
   fireEvent.click(content);

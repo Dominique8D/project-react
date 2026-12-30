@@ -21,7 +21,7 @@ const COLOR_CONTROLS: { key: CustomThemeKey; labelKey: string; colorToken: strin
 ];
 
 const CustomThemeTool = () => {
-  const { t } = useLangTranslation('common');
+  const { t } = useLangTranslation('siteTools');
   const { customTheme, setCustomThemeColor, setMode } = useThemeProvider();
   const [isExportOpen, setIsExportOpen] = useState(false);
   const exportDialogRef = useRef<HTMLDialogElement>(null);
@@ -75,11 +75,7 @@ const CustomThemeTool = () => {
             </div>
           );
         })}
-        <button
-          className={styles.exportButton}
-          type='button'
-          onClick={() => setIsExportOpen(true)}
-        >
+        <button className={styles.exportButton} type='button' onClick={() => setIsExportOpen(true)}>
           <ExportIcon />
           {t('customThemeExportButton')}
         </button>
@@ -114,10 +110,7 @@ const CustomThemeTool = () => {
         >
           <code>
             {exportLines.map((line) => (
-              <span
-                className={styles.exportLine}
-                key={'text' in line ? line.text : line.property}
-              >
+              <span className={styles.exportLine} key={'text' in line ? line.text : line.property}>
                 {'text' in line ? (
                   line.text
                 ) : (

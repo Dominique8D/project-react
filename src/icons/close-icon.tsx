@@ -1,9 +1,6 @@
-import styles from './icon.module.css';
+import { ICON_PRESETS } from './icon-definitions';
+import IconSvg from './icon-svg';
 
-const CloseIcon = () => (
-  <svg className={styles.icon} viewBox='0 0 24 24' aria-hidden='true'>
-    <path d='m18 6-12 12M6 6l12 12' />
-  </svg>
-);
+const CloseIcon = () => <IconSvg shapes={ICON_PRESETS[0].shapes} />;
 
 export default CloseIcon;
