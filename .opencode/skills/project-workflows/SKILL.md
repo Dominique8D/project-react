@@ -19,14 +19,15 @@ description: Use when changing this project's UI, translations, tests, or biling
 ## Writing blog tutorials
 
 1. Check the relevant project configuration, scripts, and history before describing how the project works. Distinguish current behavior from historical attempts or GitHub settings that cannot be confirmed from the repository.
-2. Keep the introduction conceptual and put actionable steps afterward, in the order the reader will perform them. Explain what commands and configuration do.
-3. Include gotchas only when supported by the project or a verified source, and explain both the symptom and the fix.
-4. Use generic placeholders by default; use the repository's real values when requested and label them as this project's example.
-5. Keep Dutch and English blog posts aligned and natural in each language.
-6. Blog titles are localized in both language files; post files and dates are registered in `src/utils/blog/blog-utils.ts` and displayed in the blog list and open-post dialog.
-7. Markdown for normal posts belongs under `public/blog/nl/` and `public/blog/gb/`. The `eng_only.md` post is intentionally available only in English.
-8. Keep measured results distinct from general claims. Provider models, prices, and limits can change; do not infer a fixed quota from one test.
-9. After adding or editing external documentation links, run `npm run test:doc-links`.
+2. For a repository feature, explain why it was needed and how it was designed and built; do not write only a feature overview. Make the post a practical guide: introduce the goal, explain key design decisions, describe the implementation approach, give usage steps in order, and close with a concise takeaway or next step.
+3. Keep actionable steps in the order the reader will perform them. Explain what commands and configuration do.
+4. Include gotchas only when supported by the project or a verified source, and explain both the symptom and the fix.
+5. Use generic placeholders by default; use the repository's real values when requested and label them as this project's example.
+6. Keep Dutch and English blog posts aligned and natural in each language.
+7. Blog titles are localized in both language files; post files and dates are registered in `src/utils/blog/blog-utils.ts` and displayed in the blog list and open-post dialog.
+8. Markdown for normal posts belongs under `public/blog/nl/` and `public/blog/gb/`. The `eng_only.md` post is intentionally available only in English.
+9. Keep measured results distinct from general claims. Provider models, prices, and limits can change; do not infer a fixed quota from one test.
+10. After adding or editing external documentation links, run `npm run test:doc-links`.
 
 ## Validation
 

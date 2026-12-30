@@ -22,4 +22,6 @@
 - Introduce scripts and commands before referring to them, and state when the reader must add configuration rather than implying it already exists.
 - Order instructions in the sequence the reader will perform them; explain GitHub-managed workflows separately from command-line deployment tools.
 - Use official documentation titles in their original language. Bold key terms where helpful, but do not color every bold phrase.
+- The suggested implementation mode is **Collaborate**. This is a recommendation, not an automatic selection: when a request does not specify a mode, ask the user to choose **Handle it**, **Collaborate**, or **Guide me**, and suggest **Collaborate**.
+- Use consistent colored markers when presenting or confirming the implementation mode: 🔵 **Handle it**, 🟣 **Collaborate**, and 🟢 **Guide me**. After a selection, acknowledge it as `🔵 (Handle it) selected`, `🟣 (Collaborate) selected`, or `🟢 (Guide me) selected`. Prefer these markers over relying on colored text, which may not render consistently across agent clients.
 - Consult `.opencode/skills/project-workflows/SKILL.md` for task-specific workflows.

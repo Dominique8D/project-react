@@ -27,6 +27,44 @@ OpenCode reads project instructions from [AGENTS.md](./AGENTS.md) and task
 workflows from
 [.opencode/skills/project-workflows/SKILL.md](./.opencode/skills/project-workflows/SKILL.md).
 
+## Implementation modes
+
+This repository includes an `implementation-modes` custom agent for GitHub
+Copilot and OpenCode. Select it from the agent picker in Copilot Chat, or use
+`/agents` in OpenCode. The agent defines three ways to work:
+
+- **Handle it:** the agent investigates, implements, and runs relevant checks
+  without pausing for routine decisions. It asks when requirements are
+  materially unclear or an action needs explicit approval.
+- **Collaborate:** the agent implements clear, bounded work and
+  validates it. It pauses for significant design choices, scope changes, or
+  consequential actions.
+- **Guide me:** the agent inspects the task and gives an ordered,
+  repository-specific plan, but does not edit files or run state-changing
+  commands. Ask it to solve a step to have it take over that scope.
+
+After selecting the agent, state the mode in your request, for example:
+
+```text
+Handle it: Fix the failing site-tools test and report the checks you ran.
+Collaborate: Add a filter to the blog list. Ask me before choosing the filter UX.
+Guide me: Show me how to add a translated page title.
+```
+
+If no mode is named, the agent asks you to choose and suggests **Collaborate**
+as the repository's recommended default; it does not select a mode for you.
+The repository-wide recommendation is recorded in `AGENTS.md`. Update that
+instruction when changing the suggested default, and keep both custom agent
+profiles aligned with its ask-before-starting behavior.
+Mode choices and selection confirmations use consistent colored markers:
+🔵 **Handle it**, 🟣 **Collaborate**, and 🟢 **Guide me**. For example, after a
+choice the agent confirms `🟣 (Collaborate) selected`. The markers keep the
+distinction visible even in chat clients that do not support colored text.
+The mode names are instructions interpreted by the selected agent, not separate
+permission settings. You can switch modes in a later request or for a specific
+step. All modes follow repository instructions and require explicit approval
+before committing, pushing, deploying, publishing, or destructive actions.
+
 ## Checks
 
 ```sh

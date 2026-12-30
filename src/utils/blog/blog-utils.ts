@@ -32,6 +32,11 @@ export const getBlogPosts = (language: string): Post[] => {
   }
   return [
     {
+      titleKey: 'posts.implementationModes',
+      file: getFileUrl(lang, 'implementation_modes'),
+      publishedAt: '2026-12-30',
+    },
+    {
       titleKey: 'posts.opencodeCodespaces',
       file: getFileUrl(lang, 'opencode_codespaces'),
       publishedAt: '2026-11-20',
