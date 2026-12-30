@@ -3,7 +3,7 @@ import { formatPostDate, getBlogPosts } from './blog-utils';
 const TEST_NAMES = {
   dutchDate: 'formats dates in Dutch for the Dutch site language',
   englishDate: 'formats dates in British English for the English site language',
-  postRegistration: 'registers the implementation modes post first for each language',
+  postRegistration: 'registers the React and Phaser side panels post first for each language',
 };
 const LANGUAGES = {
   dutch: 'nl',
@@ -14,18 +14,18 @@ const EXPECTED_DATES = {
   dutch: '20 november 2026',
   english: '20 November 2026',
 };
-const IMPLEMENTATION_MODES_POST = {
-  titleKey: 'posts.implementationModes',
+const REACT_PHASER_SIDE_PANELS_POST = {
+  titleKey: 'posts.reactPhaserSidePanels',
   publishedAt: '2026-12-30',
 };
 const EXPECTED_POSTS = {
   dutch: {
-    ...IMPLEMENTATION_MODES_POST,
-    file: '/blog/nl/implementation_modes.md',
+    ...REACT_PHASER_SIDE_PANELS_POST,
+    file: '/blog/nl/react_phaser_side_panels.md',
   },
   english: {
-    ...IMPLEMENTATION_MODES_POST,
-    file: '/blog/gb/implementation_modes.md',
+    ...REACT_PHASER_SIDE_PANELS_POST,
+    file: '/blog/gb/react_phaser_side_panels.md',
   },
 };
 

@@ -33,6 +33,7 @@ const ROLES = {
 };
 const SELECTORS = {
   navigationLinks: 'nav a',
+  anchor: 'a',
   customThemeApp: '[data-theme="custom"]',
   hiddenExportContent: '[aria-hidden="true"]',
 };
@@ -59,8 +60,9 @@ const HISTORY = {
 const TEXT = {
   projectTitle: /Project React/i,
   englishHomeTitle: /Welcome to Project React GB-EN/i,
-  englishHomeDescription: /A React portfolio for exploring new ideas and technologies/,
-  englishOtherProjects: /The links below lead to more projects/,
+  englishHomeDescription: /A React portfolio for blogs, tutorials, and experiments exploring new ideas and technologies/,
+  englishOtherProjects: /Below, find blog posts and links to more projects/,
+  englishBlogDescription: 'Guides, tutorials and technical notes',
   gameDevelopment: 'Game development',
   languageSwitchDutch: 'Taalkeuze — huidige taal: Nederlands',
   dutchEnglishOption: 'Engels',
@@ -72,8 +74,8 @@ const TEXT = {
   themeExportButton: 'Export',
   themeErrorLabel: 'Errors',
   close: 'Close',
-  dutchHomeDescription: /Een React-portfolio om nieuwe ideeën en technologieën te verkennen/,
-  dutchOtherProjects: /Via de linkjes hieronder vind je ook meer projecten/,
+  dutchHomeDescription: /Een React-portfolio voor blogs, handleidingen en experimenten met nieuwe ideeën en technologieën/,
+  dutchOtherProjects: /Hieronder vind je blogposts en links naar meer projecten/,
   dutchNotFoundTitle: 'Pagina niet gevonden',
   dutchNotFoundDescription: 'Deze pagina bestaat niet of de link is verplaatst.',
   dutchHomeLink: 'Terug naar start',
@@ -134,6 +136,8 @@ test(TEST_NAMES.home, () => {
   expect(screen.getByText(TEXT.englishHomeTitle)).toBeDefined();
   expect(screen.getByText(TEXT.englishHomeDescription)).toBeDefined();
   expect(screen.getByText(TEXT.englishOtherProjects)).toBeDefined();
+  const blogDescription = screen.getByText(TEXT.englishBlogDescription);
+  expect(blogDescription.closest(SELECTORS.anchor)?.getAttribute(ATTRIBUTES.href)).toBe(URLS.blog);
 });
 
 test(TEST_NAMES.languageSwitch, () => {
